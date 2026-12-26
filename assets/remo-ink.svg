@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+<title>REMO on Ink</title><defs>
+ <linearGradient id="a" x1="13" y1="59" x2="67" y2="3" gradientUnits="userSpaceOnUse"><stop stop-color="#6730ff"/><stop offset=".48" stop-color="#ac6cff"/><stop offset="1" stop-color="#f2e2ff"/></linearGradient>
+ <linearGradient id="b" x1="75" y1="25" x2="37" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#f2e2ff"/><stop offset=".49" stop-color="#ac6cff"/><stop offset="1" stop-color="#6730ff"/></linearGradient>
+</defs>
+<path fill="url(#a)" d="M4 54C4 36 19 21 37 21h8C59 21 65 15 74 6c1 21-11 39-31 42l-9 1C19 51 12 58 5 70c-1-5-1-11-1-16Z"/>
+<path fill="url(#b)" d="M92 42c0 18-15 33-33 33h-8C37 75 31 81 22 90c-1-21 11-39 31-42l9-1c15-2 22-9 29-21 1 5 1 11 1 16Z"/>
+</svg>

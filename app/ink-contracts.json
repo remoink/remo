@@ -1,0 +1,3700 @@
+{
+  "market": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "cash_",
+          "type": "tuple",
+          "internalType": "struct InkAssets.AssetProfile",
+          "components": [
+            {
+              "name": "token",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "underlying",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "runtimeHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "decimals",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ]
+        },
+        {
+          "name": "oracle_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "maxReferenceAge_",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "initial",
+          "type": "tuple[]",
+          "internalType": "struct InkStockHub.MarketConfig[]",
+          "components": [
+            {
+              "name": "asset",
+              "type": "tuple",
+              "internalType": "struct InkAssets.AssetProfile",
+              "components": [
+                {
+                  "name": "token",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "underlying",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "runtimeHash",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "decimals",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                }
+              ]
+            },
+            {
+              "name": "operator",
+              "type": "address",
+              "internalType": "address"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "assetProfile",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "underlying",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "runtimeHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "decimals",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "balanceOf",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "baseFree",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "quoteFree",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "baseLocked",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "quoteLocked",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "base",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IAsset"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "baseLiability",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "batchAuthorizationHash",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "entries",
+          "type": "tuple[]",
+          "internalType": "struct InkStockHub.SignedOrder[]",
+          "components": [
+            {
+              "name": "order",
+              "type": "tuple",
+              "internalType": "struct InkStockHub.Order",
+              "components": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "agent",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "buy",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "lots",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "limitPrice",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "version",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "expiry",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "batchId",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                }
+              ]
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "cancelIntent",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "principal",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "version",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "nonce",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "checkOrder",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "o",
+          "type": "tuple",
+          "internalType": "struct InkStockHub.Order",
+          "components": [
+            {
+              "name": "owner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "agent",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "buy",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "lots",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "limitPrice",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "version",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "nonce",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "expiry",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "batchId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ]
+        },
+        {
+          "name": "sig",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "deposit",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "isBase",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "executeAuthorizedBatch",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "entries",
+          "type": "tuple[]",
+          "internalType": "struct InkStockHub.SignedOrder[]",
+          "components": [
+            {
+              "name": "order",
+              "type": "tuple",
+              "internalType": "struct InkStockHub.Order",
+              "components": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "agent",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "buy",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "lots",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "limitPrice",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "version",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "expiry",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "batchId",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                }
+              ]
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ]
+        },
+        {
+          "name": "operatorSignature",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "executeBatch",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "entries",
+          "type": "tuple[]",
+          "internalType": "struct InkStockHub.SignedOrder[]",
+          "components": [
+            {
+              "name": "order",
+              "type": "tuple",
+              "internalType": "struct InkStockHub.Order",
+              "components": [
+                {
+                  "name": "owner",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "agent",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "buy",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "lots",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "limitPrice",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "version",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "nonce",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "expiry",
+                  "type": "uint64",
+                  "internalType": "uint64"
+                },
+                {
+                  "name": "batchId",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                }
+              ]
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "mandateOf",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "version",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "buy",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "expiry",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "maxOrderSpend",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "totalSpend",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "spent",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "reserved",
+          "type": "uint128",
+          "internalType": "uint128"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "maxDeviationBps",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint16",
+          "internalType": "uint16"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "operator",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "oraclePriceBand",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lo",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "hi",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "orderHash",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "o",
+          "type": "tuple",
+          "internalType": "struct InkStockHub.Order",
+          "components": [
+            {
+              "name": "owner",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "agent",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "buy",
+              "type": "bool",
+              "internalType": "bool"
+            },
+            {
+              "name": "lots",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "limitPrice",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "version",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "nonce",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "expiry",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "batchId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "owner",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "quote",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IAsset"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "quoteLiability",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "referenceDetails",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "priceMicros",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sourceTimestamp",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "sequence",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "referenceMaxAge",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint32",
+          "internalType": "uint32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "referenceOracle",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IInkQuoteOracle"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "referenceOracleCodehash",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "referencePrice",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "priceMicros",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "registerMarkets",
+      "inputs": [
+        {
+          "name": "configs",
+          "type": "tuple[]",
+          "internalType": "struct InkStockHub.MarketConfig[]",
+          "components": [
+            {
+              "name": "asset",
+              "type": "tuple",
+              "internalType": "struct InkAssets.AssetProfile",
+              "components": [
+                {
+                  "name": "token",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "underlying",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "runtimeHash",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                },
+                {
+                  "name": "decimals",
+                  "type": "uint8",
+                  "internalType": "uint8"
+                }
+              ]
+            },
+            {
+              "name": "operator",
+              "type": "address",
+              "internalType": "address"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "registerRiskAccount",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "revokeMandate",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "riskAccount",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "riskSettlementVersion",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "setMandate",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "buy",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "expiry",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "perOrder",
+          "type": "uint128",
+          "internalType": "uint128"
+        },
+        {
+          "name": "total",
+          "type": "uint128",
+          "internalType": "uint128"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "totalQuoteLiability",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "usedBatch",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "usedNonce",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "withdraw",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "isBase",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "event",
+      "name": "Deposited",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "owner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "isBase",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "IntentCancelled",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "owner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "agent",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "version",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "nonce",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "MandateRevoked",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "owner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "agent",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "version",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "MandateSet",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "owner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "agent",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "version",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "buy",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        },
+        {
+          "name": "expiry",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "perOrder",
+          "type": "uint128",
+          "indexed": false,
+          "internalType": "uint128"
+        },
+        {
+          "name": "total",
+          "type": "uint128",
+          "indexed": false,
+          "internalType": "uint128"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "MarketRegistered",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "underlying",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "operator",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "PrivateBatch",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "batchId",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "price",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "matchedLots",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "orders",
+          "type": "uint16",
+          "indexed": false,
+          "internalType": "uint16"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "PrivateOrder",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "batchId",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "digest",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "owner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "agent",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "buy",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        },
+        {
+          "name": "lots",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "filled",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "price",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "Withdrawn",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "owner",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "isBase",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "error",
+      "name": "AlreadyUsed",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "CapExceeded",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InsufficientBalance",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidAsset",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidConfig",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidOrder",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "OracleUnavailable",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "TransferFailed",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Unauthorized",
+      "inputs": []
+    }
+  ],
+  "risk": {
+    "abi": [
+      {
+        "type": "constructor",
+        "inputs": [
+          {
+            "name": "owner_",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "market_",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "marketId_",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "expectedMarketCodehash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "initial",
+            "type": "tuple",
+            "internalType": "struct InkStockRiskAccount.Policy",
+            "components": [
+              {
+                "name": "session",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "perOrderLimit",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "dailyLimit",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "lifetimeLimit",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "maxDrawdownBps",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "expiry",
+                "type": "uint64",
+                "internalType": "uint64"
+              }
+            ]
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "DELAY",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "activate",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "activateAfter",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "authorizePrivateOrder",
+        "inputs": [
+          {
+            "name": "stock",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "agent",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "buy",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "lots",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "filled",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "limitPrice",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "executionPrice",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "expectedPolicyVersion",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "base",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "contract IRiskToken"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "baseUnit",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "cancelOrder",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "checkPrivateOrder",
+        "inputs": [
+          {
+            "name": "stock",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "agent",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "buy",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "lots",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "limitPrice",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "expectedPolicyVersion",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "checkpoint",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "equity",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "breached",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "configure",
+        "inputs": [
+          {
+            "name": "next",
+            "type": "tuple",
+            "internalType": "struct InkStockRiskAccount.Policy",
+            "components": [
+              {
+                "name": "session",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "perOrderLimit",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "dailyLimit",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "lifetimeLimit",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "maxDrawdownBps",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "expiry",
+                "type": "uint64",
+                "internalType": "uint64"
+              }
+            ]
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "dailyUsed",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint128",
+            "internalType": "uint128"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "deposit",
+        "inputs": [
+          {
+            "name": "isBase",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "amount",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "highWatermark",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint128",
+            "internalType": "uint128"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "lifetimeUsed",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint128",
+            "internalType": "uint128"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "market",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "contract InkStockHub"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "marketCodehash",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "marketId",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "owner",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "pendingPolicy",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "session",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "perOrderLimit",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "dailyLimit",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "lifetimeLimit",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "maxDrawdownBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "expiry",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "policy",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "session",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "perOrderLimit",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "dailyLimit",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "lifetimeLimit",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "maxDrawdownBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "expiry",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "policyVersion",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "quote",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "contract IRiskToken"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "recoverLoose",
+        "inputs": [
+          {
+            "name": "isBase",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "revoke",
+        "inputs": [],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "function",
+        "name": "settlementProtected",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "unpricedBase",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "unpricedCash",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "usageDay",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "valuation",
+        "inputs": [],
+        "outputs": [
+          {
+            "name": "mark",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "equity",
+            "type": "uint128",
+            "internalType": "uint128"
+          }
+        ],
+        "stateMutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "withdraw",
+        "inputs": [
+          {
+            "name": "isBase",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "amount",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "outputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "type": "event",
+        "name": "BudgetCharged",
+        "inputs": [
+          {
+            "name": "version",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "day",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "amount",
+            "type": "uint128",
+            "indexed": false,
+            "internalType": "uint128"
+          },
+          {
+            "name": "buy",
+            "type": "bool",
+            "indexed": false,
+            "internalType": "bool"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "CapitalMoved",
+        "inputs": [
+          {
+            "name": "deposit",
+            "type": "bool",
+            "indexed": false,
+            "internalType": "bool"
+          },
+          {
+            "name": "isBase",
+            "type": "bool",
+            "indexed": true,
+            "internalType": "bool"
+          },
+          {
+            "name": "amount",
+            "type": "uint256",
+            "indexed": false,
+            "internalType": "uint256"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "EquityObserved",
+        "inputs": [
+          {
+            "name": "equity",
+            "type": "uint128",
+            "indexed": false,
+            "internalType": "uint128"
+          },
+          {
+            "name": "highWatermark",
+            "type": "uint128",
+            "indexed": false,
+            "internalType": "uint128"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "PolicyApplied",
+        "inputs": [
+          {
+            "name": "version",
+            "type": "uint64",
+            "indexed": true,
+            "internalType": "uint64"
+          },
+          {
+            "name": "session",
+            "type": "address",
+            "indexed": true,
+            "internalType": "address"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "event",
+        "name": "PolicyScheduled",
+        "inputs": [
+          {
+            "name": "activatesAt",
+            "type": "uint64",
+            "indexed": false,
+            "internalType": "uint64"
+          },
+          {
+            "name": "session",
+            "type": "address",
+            "indexed": true,
+            "internalType": "address"
+          }
+        ],
+        "anonymous": false
+      },
+      {
+        "type": "error",
+        "name": "Drawdown",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidMarket",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidOrder",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "InvalidPolicy",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "OracleUnavailable",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "OverBudget",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "Pending",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "StalePolicy",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "TransferFailed",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "Unauthorized",
+        "inputs": []
+      }
+    ],
+    "bytecode": "0x61016060405260068054600160401b600160801b0319166801000000000000000017905534801561002e575f5ffd5b50604051613a3d380380613a3d83398101604081905261004d91610670565b6001600160a01b038516158061006b57506001600160a01b03851630145b156100895760405163d06b96b160e01b815260040160405180910390fd5b6001600160a01b0384163b15806100aa575081846001600160a01b03163f14155b156100c857604051639db8d5b160e01b815260040160405180910390fd5b6001600160a01b0385811660805284811660a081905290841660e0819052610100849052604051631603810760e11b81526004810191909152632c07020e90602401602060405180830381865afa158015610125573d5f5f3e3d5ffd5b505050506040513d601f19601f820116820180604052508101906101499190610773565b6001600160a01b039081166101205260a051604051630b39ed4760e01b81528583166004820152911690630b39ed4790602401602060405180830381865afa158015610197573d5f5f3e3d5ffd5b505050506040513d601f19601f820116820180604052508101906101bb9190610773565b6001600160a01b0316610140816001600160a01b0316815250505f610120516001600160a01b031663313ce5676040518163ffffffff1660e01b8152600401602060405180830381865afa158015610215573d5f5f3e3d5ffd5b505050506040513d601f19601f820116820180604052508101906102399190610795565b9050610140516001600160a01b0316610120516001600160a01b0316148061026557508060ff16601214155b806102d65750610140516001600160a01b031663313ce5676040518163ffffffff1660e01b8152600401602060405180830381865afa1580156102aa573d5f5f3e3d5ffd5b505050506040513d601f19601f820116820180604052508101906102ce9190610795565b60ff16600614155b156102f457604051639db8d5b160e01b815260040160405180910390fd5b61030260ff8216600a6108ae565b60c05261030e82610518565b81515f80546001600160a01b0319166001600160a01b03928316179055602083015160408401516001600160801b03918216600160801b918316820217600155606085015160028054608088015160a0890151939095166001600160901b03199091161761ffff90941690920292909217600160901b600160d01b031916600160901b6001600160401b0390931692909202919091179055610120518582169116141580610446575060a05160405163dce4722160e01b81526001600160a01b0386811660048301527f8a3a466ee90daf452cac64ae1c6d0784531784875ebef17ac66a224e8c02c55e92169063dce4722190602401602060405180830381865afa15801561041f573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061044391906108b9565b14155b1561046457604051639db8d5b160e01b815260040160405180910390fd5b60a05160405163040ef46360e21b81526001600160a01b0386811660048301529091169063103bd18c906024015f604051808303815f87803b1580156104a8575f5ffd5b505af11580156104ba573d5f5f3e3d5ffd5b505083516006546040516001600160a01b0390921693506801000000000000000090046001600160401b031691507f6b34c470338a5bc5447cad2f8215ff88450f57b7317d0d4df403f36cde946dec905f90a35050505050506108d0565b80516001600160a01b0316158061054557506080516001600160a01b0316815f01516001600160a01b0316145b80610559575080516001600160a01b031630145b8061057a575060a0516001600160a01b0316815f01516001600160a01b0316145b806105925750428160a001516001600160401b031611155b806105a65750612710816080015161ffff16115b806105ca575080604001516001600160801b031681602001516001600160801b0316115b806105ee575080606001516001600160801b031681604001516001600160801b0316115b1561060c5760405163d06b96b160e01b815260040160405180910390fd5b50565b6001600160a01b038116811461060c575f5ffd5b805161062e8161060f565b919050565b80516001600160801b038116811461062e575f5ffd5b805161ffff8116811461062e575f5ffd5b80516001600160401b038116811461062e575f5ffd5b5f5f5f5f5f858703610140811215610686575f5ffd5b86516106918161060f565b60208801519096506106a28161060f565b60408801519095506106b38161060f565b6060880151909450925060c0607f19820112156106ce575f5ffd5b5060405160c081016001600160401b03811182821017156106fd57634e487b7160e01b5f52604160045260245ffd5b60405261070c60808801610623565b815261071a60a08801610633565b602082015261072b60c08801610633565b604082015261073c60e08801610633565b606082015261074e6101008801610649565b6080820152610760610120880161065a565b60a0820152809150509295509295909350565b5f60208284031215610783575f5ffd5b815161078e8161060f565b9392505050565b5f602082840312156107a5575f5ffd5b815160ff8116811461078e575f5ffd5b634e487b7160e01b5f52601160045260245ffd5b6001815b6001841115610804578085048111156107e8576107e86107b5565b60018416156107f657908102905b60019390931c9280026107cd565b935093915050565b5f8261081a575060016108a8565b8161082657505f6108a8565b816001811461083c576002811461084657610862565b60019150506108a8565b60ff841115610857576108576107b5565b50506001821b6108a8565b5060208310610133831016604e8410600b8410161715610885575081810a6108a8565b6108915f1984846107c9565b805f19048211156108a4576108a46107b5565b0290505b92915050565b5f61078e838361080c565b5f602082840312156108c9575f5ffd5b5051919050565b60805160a05160c05160e051610100516101205161014051612fd3610a6a5f395f8181610474015281816107a501528181610c99015261123f01525f8181610317015281816107cb01528181610cbf015261126501525f818161027e01528181610fb101526122dd01525f81816103c701528181610c0401528181610da501528181611005015281816110d8015281816113ed01528181611a2f01528181611b5e01528181611e4f01528181611f33015261265501525f81816104e101528181611ff0015281816120460152818161271e015261277401525f81816103ee01528181610c3b01528181610ddb01528181610f8e01528181611037015281816111000152818161133d0152818161142401528181611490015281816119f001528181611c3601528181611e7b01528181611f6b015281816122fe015261268b01525f8181610431015281816105d501528181610730015281816108140152818161095001528181610a3101528181610cf601528181610f170152818161129c015281816115b8015281816116660152611be30152612fd35ff3fe608060405234801561000f575f5ffd5b50600436106101d1575f3560e01c80638da5cb5b116100fe578063b8b50af31161009e578063cbe97d171161006e578063cbe97d171461053d578063d12432ba14610557578063db1263341461056a578063e6c5cf401461057d575f5ffd5b8063b8b50af3146104c9578063c2930f91146104dc578063c2c4c5c114610503578063c3f53aee1461052a575f5ffd5b8063999b93af116100d9578063999b93af1461046f5780639c22833a14610496578063b3950de1146104ae578063b6549f75146104c1575f5ffd5b80638da5cb5b1461042c57806394fce06114610453578063984c04501461045c575f5ffd5b806358355ead116101745780636ed71ede116101445780636ed71ede146103c257806380f55605146103e95780638120b5791461041057806388cc4ac114610423575f5ffd5b806358355ead146103645780635f0c517c1461039657806369b41170146103b05780636a816548146103ba575f5ffd5b80631033b4cc116101af5780631033b4cc146102b857806321a7cfe4146102e35780635001f3b51461031257806353cdea8f14610351575f5ffd5b80630505c8c9146101d5578063066782a2146102795780630f15f4c0146102ae575b5f5ffd5b5f54600154600254610221926001600160a01b0316916001600160801b0380821692600160801b9283900482169291811691810461ffff1690600160901b90046001600160401b031686565b604080516001600160a01b0390971687526001600160801b039586166020880152938516938601939093529216606084015261ffff90911660808301526001600160401b031660a082015260c0015b60405180910390f35b6102a07f000000000000000000000000000000000000000000000000000000000000000081565b604051908152602001610270565b6102b66105ca565b005b6007546102cb906001600160801b031681565b6040516001600160801b039091168152602001610270565b6102eb61070a565b604080516001600160401b0390931683526001600160801b03909116602083015201610270565b6103397f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b039091168152602001610270565b6102b661035f366004612973565b610725565b60065461037e90600160401b90046001600160401b031681565b6040516001600160401b039091168152602001610270565b6007546102cb90600160801b90046001600160801b031681565b6102a06201518081565b6102b6610915565b6103397f000000000000000000000000000000000000000000000000000000000000000081565b6103397f000000000000000000000000000000000000000000000000000000000000000081565b6008546102cb906001600160801b031681565b6102a060095481565b6103397f000000000000000000000000000000000000000000000000000000000000000081565b6102a0600a5481565b6102b661046a366004612995565b610a26565b6103397f000000000000000000000000000000000000000000000000000000000000000081565b61049e600181565b6040519015158152602001610270565b6102b66104bc366004612995565b610f0c565b6102b66115ad565b6102b66104d73660046129bf565b61165b565b6102a07f000000000000000000000000000000000000000000000000000000000000000081565b61050b611930565b604080516001600160801b039093168352901515602083015201610270565b6102b6610538366004612a16565b6119b5565b60065461037e90600160801b90046001600160401b031681565b60065461037e906001600160401b031681565b6102b6610578366004612aba565b611b5c565b600354600454600554610221926001600160a01b0316916001600160801b0380821692600160801b9283900482169291811691810461ffff1690600160901b90046001600160401b031686565b336001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001614610612576040516282b42960e81b815260040160405180910390fd5b600b5460ff1615610635576040516282b42960e81b815260040160405180910390fd5b600b805460ff191660011790556006546001600160401b0316158061066457506006546001600160401b031642105b15610682576040516306df203960e41b815260040160405180910390fd5b6040805160c0810182526003546001600160a01b031681526004546001600160801b038082166020840152600160801b918290048116938301939093526005549283166060830152820461ffff166080820152600160901b9091046001600160401b031660a08201526106f481611bcf565b6106fd81611d02565b50600b805460ff19169055565b5f5f610714611e39565b915061071f82611f1c565b90509091565b336001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000161461076d576040516282b42960e81b815260040160405180910390fd5b600b5460ff1615610790576040516282b42960e81b815260040160405180910390fd5b600b805460ff191660011790555f816107c9577f00000000000000000000000000000000000000000000000000000000000000006107eb565b7f00000000000000000000000000000000000000000000000000000000000000005b6040516370a0823160e01b81523060048201529091506001600160a01b0382169063a9059cbb907f00000000000000000000000000000000000000000000000000000000000000009083906370a0823190602401602060405180830381865afa15801561085a573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061087e9190612b38565b6040516001600160e01b031960e085901b1681526001600160a01b03909216600483015260248201526044016020604051808303815f875af11580156108c6573d5f5f3e3d5ffd5b505050506040513d601f19601f820116820180604052508101906108ea9190612b4f565b610907576040516312171d8360e31b815260040160405180910390fd5b5050600b805460ff19169055565b600b5460ff1615610938576040516282b42960e81b815260040160405180910390fd5b600b805460ff19166001179055336001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000161480159061098857505f546001600160a01b03163314155b156109a5576040516282b42960e81b815260040160405180910390fd5b5f54600680546001600160a01b03909216916008906109d390600160401b90046001600160401b0316612b7e565b82546001600160401b039182166101009390930a83810292021916179091556040517f6b34c470338a5bc5447cad2f8215ff88450f57b7317d0d4df403f36cde946dec905f90a3600b805460ff19169055565b336001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001614610a6e576040516282b42960e81b815260040160405180910390fd5b600b5460ff1615610a91576040516282b42960e81b815260040160405180910390fd5b600b805460ff191660011790555f54600680546001600160a01b0390921691600890610acd906001600160401b03600160401b90910416612b7e565b82546001600160401b039182166101009390930a83810292021916179091556040517f6b34c470338a5bc5447cad2f8215ff88450f57b7317d0d4df403f36cde946dec905f90a35f5f306001600160a01b03166321a7cfe46207a1206040518263ffffffff1660e01b815260040160408051808303818786fa93505050508015610b74575060408051601f3d908101601f19168201909252610b7191810190612bbc565b60015b15610b7f5790925090505b6001600160401b03821615610b9d57610b9882826120aa565b610bed565b8315610bca57600954831015610bc05782600954610bbb9190612bf4565b610bc2565b5f5b600955610bed565b600a54831015610be75782600a54610be29190612bf4565b610be9565b5f5b600a555b604051632a926ef760e21b81526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000811660048301528515156024830152604482018590527f0000000000000000000000000000000000000000000000000000000000000000169063aa49bbdc906064015f604051808303815f87803b158015610c7c575f5ffd5b505af1158015610c8e573d5f5f3e3d5ffd5b5050505083610cbd577f0000000000000000000000000000000000000000000000000000000000000000610cdf565b7f00000000000000000000000000000000000000000000000000000000000000005b60405163a9059cbb60e01b81526001600160a01b037f00000000000000000000000000000000000000000000000000000000000000008116600483015260248201869052919091169063a9059cbb906044016020604051808303815f875af1158015610d4d573d5f5f3e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610d719190612b4f565b610d8e576040516312171d8360e31b815260040160405180910390fd5b604051633de222bb60e21b81526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000811660048301523060248301525f918291829182917f0000000000000000000000000000000000000000000000000000000000000000169063f7888aec90604401608060405180830381865afa158015610e20573d5f5f3e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610e449190612c07565b9350935093509350808284861717175f03610e6e57600880546001600160801b0319169055610eba565b6001600160401b03861615801590610e8e57506001600160801b03851615155b15610eba575f610e9d87611f1c565b90506001600160801b03811615610eb857610eb886826120fa565b505b604080515f815260208101899052891515917f9202c0c8b1dda1b7ac4e3769cdde76198c3dfb1aa799f4499b985ec65a2a9edb91015b60405180910390a25050600b805460ff19169055505050505050565b336001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001614610f54576040516282b42960e81b815260040160405180910390fd5b600b5460ff1615610f77576040516282b42960e81b815260040160405180910390fd5b600b805460ff191660011790556001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000163f7f000000000000000000000000000000000000000000000000000000000000000014610fee57604051639db8d5b160e01b815260040160405180910390fd5b604051633de222bb60e21b81526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000811660048301523060248301525f9182917f0000000000000000000000000000000000000000000000000000000000000000169063f7888aec90604401608060405180830381865afa15801561107c573d5f5f3e3d5ffd5b505050506040513d601f19601f820116820180604052508101906110a09190612c07565b5092505091505f5f85806110b357508315155b806110bd57508215155b1561121c5760405162436d0b60e21b81526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000811660048301527f0000000000000000000000000000000000000000000000000000000000000000169063010db42c90602401602060405180830381865afa925050508015611163575060408051601f3d908101601f1916820190925261116091810190612b38565b60015b6111e8573d808015611190576040519150601f19603f3d011682016040523d82523d5f602084013e611195565b606091505b50805160041415806111c0575063214f55e360e11b6111b382612c3a565b6001600160e01b03191614155b156111de5760405163214f55e360e11b815260040160405180910390fd5b600191505061121c565b8015806111fb57506001600160401b0381115b156112195760405163214f55e360e11b815260040160405180910390fd5b91505b5f816112375761122b83611f1c565b905061123783826120aa565b5f87611263577f0000000000000000000000000000000000000000000000000000000000000000611285565b7f00000000000000000000000000000000000000000000000000000000000000005b6040516323b872dd60e01b81526001600160a01b037f000000000000000000000000000000000000000000000000000000000000000081166004830152306024830152604482018a9052919250908216906323b872dd906064016020604051808303815f875af11580156112fb573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061131f9190612b4f565b15806113b8575060405163095ea7b360e01b81526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000811660048301526024820189905282169063095ea7b3906044016020604051808303815f875af1158015611392573d5f5f3e3d5ffd5b505050506040513d601f19601f820116820180604052508101906113b69190612b4f565b155b156113d6576040516312171d8360e31b815260040160405180910390fd5b6040516399b9056360e01b81526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000811660048301528915156024830152604482018990527f000000000000000000000000000000000000000000000000000000000000000016906399b90563906064015f604051808303815f87803b158015611465575f5ffd5b505af1158015611477573d5f5f3e3d5ffd5b505060405163095ea7b360e01b81526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000811660048301525f60248301528416925063095ea7b391506044016020604051808303815f875af11580156114e6573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061150a9190612b4f565b611527576040516312171d8360e31b815260040160405180910390fd5b821561156057871561154f578660095f8282546115449190612c78565b909155506115729050565b86600a5f8282546115449190612c78565b6115728261156d86611f1c565b6120fa565b604080516001815260208101899052891515917f9202c0c8b1dda1b7ac4e3769cdde76198c3dfb1aa799f4499b985ec65a2a9edb9101610ef0565b336001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016146115f5576040516282b42960e81b815260040160405180910390fd5b600b5460ff1615611618576040516282b42960e81b815260040160405180910390fd5b600b805460ff191660011790556040805160c0810182525f80825260208201819052918101829052606081018290526080810182905260a08101919091526106f4565b336001600160a01b037f000000000000000000000000000000000000000000000000000000000000000016146116a3576040516282b42960e81b815260040160405180910390fd5b600b5460ff16156116c6576040516282b42960e81b815260040160405180910390fd5b600b805460ff191660011790556116ea6116e536839003830183612cb0565b611bcf565b6040805160c0810182525f546001600160a01b03168082526001546001600160801b03808216602080860191909152600160801b92839004821695850195909552600254908116606085015290810461ffff166080840152600160901b90046001600160401b031660a0830152909161176590840184612d5a565b6001600160a01b03161480156117a3575080602001516001600160801b03168260200160208101906117979190612d75565b6001600160801b031611155b80156117d7575080604001516001600160801b03168260400160208101906117cb9190612d75565b6001600160801b031611155b801561180b575080606001516001600160801b03168260600160208101906117ff9190612d75565b6001600160801b031611155b80156118355750806080015161ffff1682608001602081019061182e9190612d90565b61ffff1611155b801561186957508060a001516001600160401b03168260a001602081019061185d9190612dab565b6001600160401b031611155b1561188a5761188561188036849003840184612cb0565b611d02565b610907565b8160036118978282612dd2565b506118a790506201518042612c78565b6006805467ffffffffffffffff19166001600160401b03929092169190911790556118d56020830183612d5a565b6006546040516001600160401b0390911681526001600160a01b0391909116907f6a481616230d583f2a354635b161605ca1c104ac59c4d248848c38f4ade38f6c9060200160405180910390a25050600b805460ff19169055565b600b545f90819060ff1615611957576040516282b42960e81b815260040160405180910390fd5b600b805460ff191660011790555f61196d611e39565b905061197881611f1c565b925061198481846120aa565b61198d83612163565b6008546119a49084906001600160801b03166121e0565b600b805460ff191690559293915050565b600b5460ff16156119d8576040516282b42960e81b815260040160405180910390fd5b600b805460ff19166001179055336001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001614611a2d576040516282b42960e81b815260040160405180910390fd5b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316886001600160a01b031614611a7f57604051639db8d5b160e01b815260040160405180910390fd5b611a898782612249565b6001600160401b03841615801590611ae257506001600160401b0382161580611ae2575085611acc57826001600160401b0316826001600160401b031610611ae2565b826001600160401b0316826001600160401b0316115b15611b005760405163af61069360e01b815260040160405180910390fd5b5f5f611b0f8888888888612349565b915091506009545f141580611b255750600a5415155b15611b3b57611b3b611b35611e39565b836120aa565b611b4682828a612475565b5050600b805460ff191690555050505050505050565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316866001600160a01b031614611bae57604051639db8d5b160e01b815260040160405180910390fd5b611bb88582612249565b611bc5848485855f612349565b5050505050505050565b80516001600160a01b03161580611c1a57507f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316815f01516001600160a01b0316145b80611c2e575080516001600160a01b031630145b80611c6d57507f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316815f01516001600160a01b0316145b80611c855750428160a001516001600160401b031611155b80611c995750612710816080015161ffff16115b80611cbd575080604001516001600160801b031681602001516001600160801b0316115b80611ce1575080606001516001600160801b031681604001516001600160801b0316115b15611cff5760405163d06b96b160e01b815260040160405180910390fd5b50565b600380546001600160a01b03199081169091555f6004819055600580546001600160d01b03191690556006805467ffffffffffffffff1916808255845183549094166001600160a01b03909416938417909255602084015160408501516001600160801b03918216600160801b918316820217600155606086015160028054608089015160a08a015167ffffffffffffffff60901b199490961671ffffffffffffffffffffffffffffffffffff199092169190911761ffff9091169093029290921716600160901b6001600160401b03938416021790559091600891611def91600160401b900416612b7e565b82546001600160401b039182166101009390930a83810292021916179091556040517f6b34c470338a5bc5447cad2f8215ff88450f57b7317d0d4df403f36cde946dec905f90a350565b60405162436d0b60e21b81526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000811660048301525f9182917f0000000000000000000000000000000000000000000000000000000000000000169063010db42c90602401602060405180830381865afa158015611ec0573d5f5f3e3d5ffd5b505050506040513d601f19601f82011682018060405250810190611ee49190612b38565b9050801580611ef957506001600160401b0381115b15611f175760405163214f55e360e11b815260040160405180910390fd5b919050565b604051633de222bb60e21b81526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000811660048301523060248301525f9182918291829182917f00000000000000000000000000000000000000000000000000000000000000009091169063f7888aec90604401608060405180830381865afa158015611fb2573d5f5f3e3d5ffd5b505050506040513d601f19601f82011682018060405250810190611fd69190612c07565b93509350935093505f8285611feb9190612c78565b90505f7f00000000000000000000000000000000000000000000000000000000000000006001600160401b0389166120238285612ef9565b61202d9190612f0c565b6120379190612f23565b6001600160401b03891661206b7f000000000000000000000000000000000000000000000000000000000000000085612f23565b6120759190612f0c565b61207f8588612c78565b6120899190612c78565b6120939190612c78565b905061209e816125e8565b98975050505050505050565b6009541580156120ba5750600a54155b156120c3575050565b6120cd8282612615565b600880546001600160801b0319166001600160801b039290921691909117905550505f6009819055600a55565b61210482826127ec565b600880546001600160801b0319166001600160801b0392831690811790915560408051928416835260208301919091527fed3d781ed301e52b582b59baed9823db2bd58adc2554d6e18345063deba95746910160405180910390a15050565b6008546001600160801b03908116908216111561219657600880546001600160801b0319166001600160801b0383161790555b600854604080516001600160801b03808516825290921660208301527fed3d781ed301e52b582b59baed9823db2bd58adc2554d6e18345063deba95746910160405180910390a150565b5f826001600160801b0316826001600160801b0316118015612240575060025461221e90600160801b900461ffff166001600160801b038416612f0c565b6122288484612f36565b61223d906001600160801b0316612710612f0c565b10155b90505b92915050565b6006546001600160401b03828116600160401b909204161461227e5760405163e5c9177160e01b815260040160405180910390fd5b6001600160a01b03821615806122a157505f546001600160a01b03838116911614155b806122be5750600254600160901b90046001600160401b03164210155b156122db576040516282b42960e81b815260040160405180910390fd5b7f00000000000000000000000000000000000000000000000000000000000000007f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03163f1461234557604051639db8d5b160e01b815260040160405180910390fd5b5050565b5f806001600160401b03861615806123725750856001600160401b0316856001600160401b0316115b8061238457506001600160401b038416155b156123a25760405163af61069360e01b815260040160405180910390fd5b5f6123ab611e39565b90506123b681611f1c565b92508780156123d357506123d3836123ce8386612615565b6121e0565b156123f157604051634d1e76a560e01b815260040160405180910390fd5b5f856001600160401b0316826001600160401b0316116124115785612413565b815b9050806001600160401b0316856001600160401b031611156124325750835b6124486001600160401b03808316908916612f55565b92506124696124636001600160401b03808416908b16612f55565b8461289a565b50509550959350505050565b61247e83612163565b5f61248c6201518042612f23565b6006549091506001600160401b03808316600160801b90920416146124e1576006805467ffffffffffffffff60801b1916600160801b6001600160401b03841602179055600780546001600160801b03191690555b600780548491905f906124fe9084906001600160801b0316612f7e565b92506101000a8154816001600160801b0302191690836001600160801b0316021790555082600760108282829054906101000a90046001600160801b03166125469190612f7e565b92506101000a8154816001600160801b0302191690836001600160801b03160217905550806001600160401b0316600660089054906101000a90046001600160401b03166001600160401b03167f86cf32816e057689c90414254dd187be898b0b65bc4633743eb0c8aa8e6bf7cc85856040516125da9291906001600160801b039290921682521515602082015260400190565b60405180910390a350505050565b5f6001600160801b038211156126115760405163323e863760e01b815260040160405180910390fd5b5090565b5f6009545f1480156126275750600a54155b1561263e57506008546001600160801b0316612243565b604051633de222bb60e21b81526001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000811660048301523060248301525f918291829182917f0000000000000000000000000000000000000000000000000000000000000000169063f7888aec90604401608060405180830381865afa1580156126d0573d5f5f3e3d5ffd5b505050506040513d601f19601f820116820180604052508101906126f49190612c07565b93509350935093505f600954838661270c9190612c78565b6127169190612bf4565b90505f6127d37f00000000000000000000000000000000000000000000000000000000000000006001600160401b038b166127518286612ef9565b61275b9190612f0c565b6127659190612f23565b6001600160401b038b166127997f000000000000000000000000000000000000000000000000000000000000000086612f23565b6127a39190612f0c565b600a546127b0878a612c78565b6127ba9190612bf4565b6127c49190612c78565b6127ce9190612c78565b6125e8565b90506127df81896127ec565b9998505050505050505050565b6008545f906001600160801b0390811690841681101561281257506001600160801b0383165b836001600160801b03165f0361284257826001600160801b03168111612838578261283a565b805b915050612243565b5f6128566001600160801b03851683612f0c565b9050612891811561288b576001600160801b038616612876600184612bf4565b6128809190612f23565b6127ce906001612c78565b5f6125e8565b95945050505050565b5f6128a86201518042612f23565b600654600160801b90046001600160401b0316146128c6575f6128d3565b6007546001600160801b03165b6001546001600160801b0391821692508116908416118061291357506001546001600160801b03600160801b90910481169061291190841683612c78565b115b8061294357506002546007546001600160801b03918216916129419185821691600160801b90910416612c78565b115b156129615760405163323e863760e01b815260040160405180910390fd5b505050565b8015158114611cff575f5ffd5b5f60208284031215612983575f5ffd5b813561298e81612966565b9392505050565b5f5f604083850312156129a6575f5ffd5b82356129b181612966565b946020939093013593505050565b5f60c08284031280156129d0575f5ffd5b509092915050565b6001600160a01b0381168114611cff575f5ffd5b8035611f17816129d8565b6001600160401b0381168114611cff575f5ffd5b8035611f17816129f7565b5f5f5f5f5f5f5f5f610100898b031215612a2e575f5ffd5b8835612a39816129d8565b97506020890135612a49816129d8565b96506040890135612a5981612966565b95506060890135612a69816129f7565b94506080890135612a79816129f7565b935060a0890135612a89816129f7565b925060c0890135612a99816129f7565b915060e0890135612aa9816129f7565b809150509295985092959890939650565b5f5f5f5f5f5f60c08789031215612acf575f5ffd5b8635612ada816129d8565b95506020870135612aea816129d8565b94506040870135612afa81612966565b93506060870135612b0a816129f7565b92506080870135612b1a816129f7565b915060a0870135612b2a816129f7565b809150509295509295509295565b5f60208284031215612b48575f5ffd5b5051919050565b5f60208284031215612b5f575f5ffd5b815161298e81612966565b634e487b7160e01b5f52601160045260245ffd5b5f6001600160401b0382166001600160401b038103612b9f57612b9f612b6a565b60010192915050565b6001600160801b0381168114611cff575f5ffd5b5f5f60408385031215612bcd575f5ffd5b8251612bd8816129f7565b6020840151909250612be981612ba8565b809150509250929050565b8181038181111561224357612243612b6a565b5f5f5f5f60808587031215612c1a575f5ffd5b505082516020840151604085015160609095015191969095509092509050565b805160208201516001600160e01b0319811691906004821015612c71576001600160e01b0319600483900360031b81901b82161692505b5050919050565b8082018082111561224357612243612b6a565b8035611f1781612ba8565b61ffff81168114611cff575f5ffd5b8035611f1781612c96565b5f60c0828403128015612cc1575f5ffd5b5060405160c081016001600160401b0381118282101715612cf057634e487b7160e01b5f52604160045260245ffd5b604052612cfc836129ec565b8152612d0a60208401612c8b565b6020820152612d1b60408401612c8b565b6040820152612d2c60608401612c8b565b6060820152612d3d60808401612ca5565b6080820152612d4e60a08401612a0b565b60a08201529392505050565b5f60208284031215612d6a575f5ffd5b813561298e816129d8565b5f60208284031215612d85575f5ffd5b813561298e81612ba8565b5f60208284031215612da0575f5ffd5b813561298e81612c96565b5f60208284031215612dbb575f5ffd5b813561298e816129f7565b5f8135612243816129f7565b8135612ddd816129d8565b81546001600160a01b0319166001600160a01b0391909116178155600181016020830135612e0a81612ba8565b81546001600160801b0319166001600160801b038216178255506040830135612e3281612ba8565b81546001600160801b031660809190911b6001600160801b031916179055600281015f6060840135612e6381612ba8565b82546001600160801b0319166001600160801b0382161783559050505f6080840135612e8e81612c96565b825461ffff60801b1916608082901b61ffff60801b16178355905050612961612eb960a08501612dc6565b82805467ffffffffffffffff60901b191660909290921b67ffffffffffffffff60901b16919091179055565b634e487b7160e01b5f52601260045260245ffd5b5f82612f0757612f07612ee5565b500690565b808202811582820484141761224357612243612b6a565b5f82612f3157612f31612ee5565b500490565b6001600160801b03828116828216039081111561224357612243612b6a565b6001600160801b038181168382160290811690818114612f7757612f77612b6a565b5092915050565b6001600160801b03818116838216019081111561224357612243612b6a56fea26469706673582212207ddbd49323a30bd0e2f827e56e81d65285a17e1b53d8e5f282c039a8e967698864736f6c63430008250033",
+    "runtimeLength": 24488,
+    "immutables": [
+      {
+        "start": 1073,
+        "length": 32
+      },
+      {
+        "start": 1493,
+        "length": 32
+      },
+      {
+        "start": 1840,
+        "length": 32
+      },
+      {
+        "start": 2068,
+        "length": 32
+      },
+      {
+        "start": 2384,
+        "length": 32
+      },
+      {
+        "start": 2609,
+        "length": 32
+      },
+      {
+        "start": 3318,
+        "length": 32
+      },
+      {
+        "start": 3863,
+        "length": 32
+      },
+      {
+        "start": 4764,
+        "length": 32
+      },
+      {
+        "start": 5560,
+        "length": 32
+      },
+      {
+        "start": 5734,
+        "length": 32
+      },
+      {
+        "start": 7139,
+        "length": 32
+      },
+      {
+        "start": 1006,
+        "length": 32
+      },
+      {
+        "start": 3131,
+        "length": 32
+      },
+      {
+        "start": 3547,
+        "length": 32
+      },
+      {
+        "start": 3982,
+        "length": 32
+      },
+      {
+        "start": 4151,
+        "length": 32
+      },
+      {
+        "start": 4352,
+        "length": 32
+      },
+      {
+        "start": 4925,
+        "length": 32
+      },
+      {
+        "start": 5156,
+        "length": 32
+      },
+      {
+        "start": 5264,
+        "length": 32
+      },
+      {
+        "start": 6640,
+        "length": 32
+      },
+      {
+        "start": 7222,
+        "length": 32
+      },
+      {
+        "start": 7803,
+        "length": 32
+      },
+      {
+        "start": 8043,
+        "length": 32
+      },
+      {
+        "start": 8958,
+        "length": 32
+      },
+      {
+        "start": 9867,
+        "length": 32
+      },
+      {
+        "start": 1249,
+        "length": 32
+      },
+      {
+        "start": 8176,
+        "length": 32
+      },
+      {
+        "start": 8262,
+        "length": 32
+      },
+      {
+        "start": 10014,
+        "length": 32
+      },
+      {
+        "start": 10100,
+        "length": 32
+      },
+      {
+        "start": 967,
+        "length": 32
+      },
+      {
+        "start": 3076,
+        "length": 32
+      },
+      {
+        "start": 3493,
+        "length": 32
+      },
+      {
+        "start": 4101,
+        "length": 32
+      },
+      {
+        "start": 4312,
+        "length": 32
+      },
+      {
+        "start": 5101,
+        "length": 32
+      },
+      {
+        "start": 6703,
+        "length": 32
+      },
+      {
+        "start": 7006,
+        "length": 32
+      },
+      {
+        "start": 7759,
+        "length": 32
+      },
+      {
+        "start": 7987,
+        "length": 32
+      },
+      {
+        "start": 9813,
+        "length": 32
+      },
+      {
+        "start": 638,
+        "length": 32
+      },
+      {
+        "start": 4017,
+        "length": 32
+      },
+      {
+        "start": 8925,
+        "length": 32
+      },
+      {
+        "start": 791,
+        "length": 32
+      },
+      {
+        "start": 1995,
+        "length": 32
+      },
+      {
+        "start": 3263,
+        "length": 32
+      },
+      {
+        "start": 4709,
+        "length": 32
+      },
+      {
+        "start": 1140,
+        "length": 32
+      },
+      {
+        "start": 1957,
+        "length": 32
+      },
+      {
+        "start": 3225,
+        "length": 32
+      },
+      {
+        "start": 4671,
+        "length": 32
+      }
+    ],
+    "templateHash": "0x0f127c53c74667d369af2fa3e035a9cc5aecadbd55526f03bfdb318f890b6014"
+  },
+  "receiver": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "verifier_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "usdcUsd_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "maxAge_",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "initial",
+          "type": "tuple[]",
+          "internalType": "struct InkReferenceReceiver.FeedConfig[]",
+          "components": [
+            {
+              "name": "stock",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "underlying",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "feedId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "priceDecimals",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "cashFeed",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "cashMaxAge",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "directFeed",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "type": "function",
+      "name": "feedStock",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "feeds",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "underlying",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "feedId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "priceDecimals",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "latestReference",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "priceMicros",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sourceTimestamp",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "sequence",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "maxAge",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint32",
+          "internalType": "uint32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "observation",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "internalType": "struct InkReferenceReceiver.Observation",
+          "components": [
+            {
+              "name": "priceMicros",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "sourceTimestamp",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "sequence",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "lastUpdateTimestamp",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "assetsPerShare",
+              "type": "uint128",
+              "internalType": "uint128"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "owner",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "quoteToken",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "registerStocks",
+      "inputs": [
+        {
+          "name": "configs",
+          "type": "tuple[]",
+          "internalType": "struct InkReferenceReceiver.FeedConfig[]",
+          "components": [
+            {
+              "name": "stock",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "underlying",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "feedId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "priceDecimals",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "reviewRate",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "ratio",
+          "type": "uint128",
+          "internalType": "uint128"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "reviewedRate",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint128",
+          "internalType": "uint128"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "sequencer",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "submitReport",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "signedReport",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "supportedStock",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "supportedStockCount",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "usdcUsd",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IUsdcUsd"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "usdcUsdDecimals",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "verifier",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "event",
+      "name": "RateReviewed",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "ratio",
+          "type": "uint128",
+          "indexed": false,
+          "internalType": "uint128"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "ReferenceReceived",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "priceMicros",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "sourceTimestamp",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "sequence",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "expiresAt",
+          "type": "uint32",
+          "indexed": false,
+          "internalType": "uint32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "StockRegistered",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "underlying",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "feedId",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "error",
+      "name": "InvalidAsset",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidConfig",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidObservation",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "UnauthorizedSource",
+      "inputs": []
+    }
+  ],
+  "spotReceiver": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "verifier_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "cash_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "initial",
+          "type": "tuple[]",
+          "internalType": "struct InkReferenceReceiver.FeedConfig[]",
+          "components": [
+            {
+              "name": "stock",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "underlying",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "feedId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "priceDecimals",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ]
+        },
+        {
+          "name": "first",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "second",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "cashFeed",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "cashMaxAge",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "directFeed",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "type": "function",
+      "name": "domain",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "feedStock",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "feeds",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "underlying",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "feedId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "priceDecimals",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "latestReference",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "priceMicros",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sourceTimestamp",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "sequence",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "maxAge",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint32",
+          "internalType": "uint32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "observation",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "internalType": "struct InkReferenceReceiver.Observation",
+          "components": [
+            {
+              "name": "priceMicros",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "sourceTimestamp",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "sequence",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "lastUpdateTimestamp",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "assetsPerShare",
+              "type": "uint128",
+              "internalType": "uint128"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "owner",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "quoteToken",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "registerStocks",
+      "inputs": [
+        {
+          "name": "configs",
+          "type": "tuple[]",
+          "internalType": "struct InkReferenceReceiver.FeedConfig[]",
+          "components": [
+            {
+              "name": "stock",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "underlying",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "feedId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "priceDecimals",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "reporter",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "reviewRate",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "ratio",
+          "type": "uint128",
+          "internalType": "uint128"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "reviewedRate",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint128",
+          "internalType": "uint128"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "sequencer",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "submitReport",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "pure"
+    },
+    {
+      "type": "function",
+      "name": "submitSpot",
+      "inputs": [
+        {
+          "name": "q",
+          "type": "tuple",
+          "internalType": "struct InkSpotReceiver.Snapshot",
+          "components": [
+            {
+              "name": "stock",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "primary",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "secondary",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "observedAt",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "cashAt",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "ratio",
+              "type": "uint128",
+              "internalType": "uint128"
+            },
+            {
+              "name": "source",
+              "type": "uint8",
+              "internalType": "uint8"
+            }
+          ]
+        },
+        {
+          "name": "first",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "second",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "supportedStock",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "supportedStockCount",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "usdcUsd",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "contract IUsdcUsd"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "usdcUsdDecimals",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "verifier",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "witness",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "event",
+      "name": "RateReviewed",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "ratio",
+          "type": "uint128",
+          "indexed": false,
+          "internalType": "uint128"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "ReferenceReceived",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "priceMicros",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "sourceTimestamp",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "sequence",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        },
+        {
+          "name": "expiresAt",
+          "type": "uint32",
+          "indexed": false,
+          "internalType": "uint32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "StockRegistered",
+      "inputs": [
+        {
+          "name": "stock",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "underlying",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "feedId",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "error",
+      "name": "InvalidAsset",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidConfig",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidObservation",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "UnauthorizedSource",
+      "inputs": []
+    }
+  ]
+}

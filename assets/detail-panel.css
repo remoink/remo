@@ -1,0 +1,125 @@
+html:has(.ink-detail[open]) { overflow: hidden; }
+.ink-detail {
+  --detail-gutter: 28px;
+  --detail-edge: clamp(6px, 1vw, 14px);
+  position: fixed;
+  inset: var(--detail-edge) var(--detail-edge) auto auto;
+  width: 31rem;
+  max-width: calc(100% - 2 * var(--detail-edge));
+  height: calc(100vh - 2 * var(--detail-edge));
+  height: calc(100dvh - 2 * var(--detail-edge));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ink-radius-frame);
+  overflow: hidden;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: -8px 0 40px rgb(12 35 22 / 10%);
+}
+.ink-detail[open] { display: flex; flex-direction: column; }
+.ink-detail:has(.stock-reference) { width: 46rem; }
+.ink-detail::backdrop { background: rgb(13 31 23 / 24%); backdrop-filter: blur(2px); }
+.ink-detail-head {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  flex: none;
+  padding: 22px var(--detail-gutter) 23px;
+  border-radius: 0 0 var(--ink-radius-panel) var(--ink-radius-panel);
+  background: var(--forest);
+  color: #f7fbf5;
+  text-align: center;
+}
+.ink-detail-mark {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 9px;
+  border-radius: 50%;
+  background: #dfeedd;
+  color: var(--forest);
+}
+.ink-detail-mark:has(img) { background: var(--card); }
+.ink-detail-mark img { width: 32px; height: 32px; object-fit: contain; border-radius: 50%; }
+.ink-detail-mark svg { width: 22px; height: 22px; }
+.ink-detail-heading { min-width: 0; }
+.ink-detail-heading span {
+  display: block;
+  color: #c8d8ca;
+  font: 580 12px/1.5 var(--heading);
+  letter-spacing: .05em;
+}
+.ink-detail-heading span:empty, .ink-detail-summary:empty { display: none; }
+.ink-detail-heading h2 {
+  margin: 0;
+  color: inherit;
+  font: 550 30px/1.13 var(--heading);
+  letter-spacing: -.052em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ink-detail-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  color: #deeadf;
+  background: transparent;
+}
+.ink-detail-close:enabled:hover { background: #315241; color: #f7fbf5; }
+.ink-detail-close:focus-visible { outline-color: var(--primary); outline-offset: -3px; }
+.ink-detail-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px var(--detail-gutter) 28px;
+}
+.ink-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  margin-inline: var(--detail-gutter);
+  padding-block: 14px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+.ink-detail-actions:empty { display: none; }
+.ink-detail-actions > :is(a,button) { flex: 1 1 0; min-height: 44px; text-align: center; }
+.ink-detail-actions > .primary { flex-grow: 1.3; }
+.ink-detail:has(.stock-reference) .ink-detail-head {
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  justify-items: start;
+  gap: 14px;
+  padding-inline-end: 70px;
+  text-align: left;
+}
+.ink-detail:has(.stock-reference) .ink-detail-mark { width: 48px; height: 48px; margin: 0; }
+@media (max-width: 480px) {
+  .ink-detail { --detail-gutter: 17px; }
+  .ink-detail-heading h2 { font-size: 26px; }
+  .ink-detail-actions > :is(a,button) { padding-inline: 8px; }
+}
+@media (max-height: 580px) {
+  .ink-detail-head { padding-block: 10px; }
+  .ink-detail-head .ink-detail-mark { display: none; }
+  .ink-detail-head { padding-inline: 54px; }
+  .ink-detail-heading h2 { font-size: 21px; }
+  .ink-detail:has(.stock-reference) .ink-detail-head { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ink-detail[open] { animation: ink-detail-enter 220ms cubic-bezier(.2,.8,.2,1); }
+  .ink-detail[open]::backdrop { animation: ink-detail-dim 160ms ease-out; }
+  @keyframes ink-detail-enter { from { transform: translateX(38px); opacity: .55; } }
+  @keyframes ink-detail-dim { from { opacity: 0; } }
+}

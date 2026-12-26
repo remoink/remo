@@ -1,0 +1,39 @@
+{
+  "chainId": 57073,
+  "status": "contracts-deployed",
+  "contracts": [
+    {
+      "name": "InkSpotReceiver",
+      "address": "0xAf285e12D71b8018c1cf70443AEB2244e29Ab047",
+      "transactionHash": "0xa12dafc1b9e4265c4578f3f4db545179f57d676851ba1e9458f5dc49405a2a6e",
+      "blockNumber": 64811002,
+      "blockHash": "0x1a737a498dfb22bbff598c876d25a340ac252c467211abb551471cc7c2cf4013",
+      "runtimeHash": "0xb993ce1c50fa782f7cce59aaad96d1d3a94ad128bbc53524b2247d756b696dbe"
+    },
+    {
+      "name": "InkStockHub",
+      "address": "0x803ec3c1a0755E6C2614ea0831462dD42e72E288",
+      "transactionHash": "0x2c72a655d35c7c06153d635dc46782909eaaeeb0a13cde5ba9ecfd18395b2894",
+      "blockNumber": 64811024,
+      "blockHash": "0x878b695aa3d5b3e1d221d7db12485a5cee9a5b7fe56a8c6c3eb18583919b3bce",
+      "runtimeHash": "0xd4a64c38a29e24d576687ebd522ce8dbc1d4675956001461d1bea20e94775004"
+    }
+  ],
+  "quote": "0x2D270e6886d130D724215A266106e6832161EAEd",
+  "markets": [
+    "AAPL",
+    "AMZN",
+    "COIN",
+    "CRCL",
+    "GOOGL",
+    "HOOD",
+    "META",
+    "MSFT",
+    "MSTR",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "STRC",
+    "TSLA"
+  ]
+}

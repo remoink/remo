@@ -1,0 +1,98 @@
+/* REMO on Ink. The existing artwork, typography and motion remain local. */
+:root {
+  --home-ink:#1a102c; --home-muted:#5b526f; --home-forest:#622bce;
+  --home-action:#6825df; --home-paper:#fcfaff; --home-mist:#f2edff; --home-line:#ded5f0;
+  --background:var(--home-paper); --canvas:var(--home-paper); --foreground:var(--home-ink);
+  --muted-foreground:var(--home-muted); --border:var(--home-line); --brand:var(--home-forest);
+  --brand-deep:#4e209f; --primary:#6429db; --primary-foreground:white; --ring:#8d59f5;
+  --secondary:#efe8ff; --accent:#e9e1ff; --muted:#f4effc; --shadow-color:262 39% 29%;
+  --home-elevation:0 16px 42px -30px #37166360;
+}
+body#top {background:var(--home-paper)}
+main>.home-hero {
+  color:#fdfcff;
+  background:
+    radial-gradient(ellipse 63% 60% at 50% 111%,#ceacff 0%,#9752ff 32%,#6b29f32e 76%,transparent),
+    radial-gradient(ellipse 42% 90% at -6% 59%,#6a24ce99,transparent),
+    radial-gradient(ellipse 50% 85% at 110% 52%,#5016c8bb,transparent),
+    linear-gradient(166deg,#110921 5%,#231048 61%,#5121a8);
+  border-radius:0 0 clamp(22px,3vw,48px) clamp(22px,3vw,48px);
+}
+.home-hero .hero-light {background:none}
+.home-hero .remo-wordmark, [data-intro-nav]:not(.has-scrolled) .remo-wordmark {color:white}
+.home-hero .brand-text {color:#c6a9ff}
+.home-hero [data-intro=sub] {color:#e6dcfe; max-width:28em; text-wrap:balance}
+.ink-network {font:600 clamp(.85rem,1.2vw,1.1rem)/1 var(--body-face); color:#e0ccff; border-left:1px solid #ffffff5c; padding:.22em 0 .22em .83em}
+[data-intro-nav]:not(.has-scrolled) nav a {color:#f3edff}
+[data-intro-nav]:not(.has-scrolled) nav a:is(:hover,:focus-visible) {background:#ffffff19}
+[data-intro-nav].has-scrolled {background:#fcfaffed; backdrop-filter:blur(18px);border-color:var(--home-line)}
+[data-slot=button],.lookup-controls button {color:white; border-color:transparent; background:var(--home-action); box-shadow:none}
+[data-slot=button]:hover,.lookup-controls button:hover {background:#5222ac;color:#fff;border-color:transparent}
+[data-intro-nav]:not(.has-scrolled) [data-slot=button], .home-hero [data-slot=button] {color:#251047; background:#f8f5ff; border-color:transparent}
+[data-intro-nav]:not(.has-scrolled) [data-slot=button]:hover, .home-hero [data-slot=button]:hover {background:#e2d1ff}
+.home-hero [data-slot=button][data-variant=outline] {background:#21123e80; border-color:#d8bbff85; color:white}
+.home-hero [data-slot=button][data-variant=outline]:hover {background:#472278}
+.home-hero .remo-light-flow {filter:brightness(2.1) saturate(.5) hue-rotate(49deg);mix-blend-mode:screen;opacity:.85}
+.home-hero .stock-face,.home-hero .stock-node.featured .stock-face {
+  border:1px solid #ffffff60;border-radius:26%;box-shadow:0 0 0 5px #dac3ff18,0 8px 32px #12052552;
+  background:#fdfbff;
+}
+.home-hero .stock-face img {width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.home-hero .stock-node:nth-child(odd) {rotate:-7deg}
+.home-hero .stock-node:nth-child(even) {rotate:7deg}
+@media(max-width:1049px){
+  .home-hero .stock-node {rotate:none;--lane-step:calc((100vw + 95px)/7)}
+  .home-hero .stock-node:nth-child(n) {rotate:none}
+  .home-hero .stock-face {box-shadow:0 0 0 3px #dac3ff18}
+}
+@media(max-width:1049px) and (prefers-reduced-motion:no-preference){
+  .home-hero .stock-node {animation:none;left:calc((var(--slot) - 1) * var(--lane-step) + 6px)}
+}
+@media(max-width:639px){
+  .home-hero .stock-node,.home-hero .stock-node.featured {--diameter:40px}
+  .home-hero .stock-node {--lane-step:calc((100vw - 12px) / 7)}
+  .home-hero .stock-bank {mask-image:none}
+  .home-hero .stock-node,.home-hero .stock-node.featured {--diameter:min(40px,10vw)}
+  .home-hero [data-lockup] {gap:10px}
+  .home-hero [data-content] div[data-intro=cta] {gap:8px}
+}
+[data-track]>li>div {background:linear-gradient(145deg,#ede4ff,#dfd0ff);border-color:#d9caf4}
+.mandate-sheet,.chain-lookup input,.market-row a,.registry-logo,.market-logo,.summary-rule+.summary-rule {border-color:var(--home-line)}
+.mandate-sheet,.chain-lookup input {background:#fff}
+#activity,.rule-summary,.market-row a:hover,.closing-invite {background:var(--home-mist);border-color:var(--home-line)}
+.closing-invite .horizon::before {background:#e9dfff;box-shadow:none}
+.registry-type,.registry-address {color:var(--home-muted);border-color:var(--home-line)}
+.registry-window,.registry-window article,.registry-window li {border-color:var(--home-line);background:#fff}
+html:has(body[data-theme=dark]),body[data-theme=dark] {
+  color-scheme:dark;--brand:#c3a2ff;--primary:#c3a2ff;--primary-foreground:#1b0b34;
+  --brand-deep:#d0b5ff;--primary-hover:#d7c1ff;--ring:#b389ff;--input:#574b70;
+  --background:#100c18;--card:#191425;--foreground:#f7f4ff;--card-foreground:#f7f4ff;
+  --sidebar:#191326;--border:#342a45;--hairline:#30263f;--accent:#312347;--muted:#241c34;
+  --secondary:#241c34;--muted-foreground:#b2a7c4;--sidebar-foreground:#e6ddf6;
+  --sidebar-accent:#342550;--sidebar-border:var(--border);--popover:var(--card);--canvas:var(--background);
+  background:var(--background);color:var(--foreground)
+}
+body[data-theme=dark] #sidebar nav a[aria-current=page],body[data-theme=dark] #sidebar .sidebar-docs[aria-current=page] {background:#372455;border-color:#594087}
+body[data-theme=dark] #sidebar :is(a,button):hover, body[data-theme=dark] tbody tr:hover {background-color:var(--accent)}
+body[data-theme=dark] :is(.workspace-banner,.app-header) {background:var(--background)}
+body[data-theme=dark] .workspace-banner {background:linear-gradient(110deg,#291849,#1c152a 75%);border-color:var(--border)}
+body[data-theme=dark] .remo-wordmark {color:var(--foreground)}
+body[data-theme=dark] :is(.table-wrap,tbody tr,td) {border-color:var(--border)}
+body[data-theme=dark] thead th {background:#251d34}
+body[data-theme=dark] :is(.sidebar-docs,.nav-parent,.secondary) {border-color:var(--input)}
+body[data-theme=dark] :is(button,a).primary {background:var(--primary);color:var(--primary-foreground)}
+
+@media(max-width:465px){
+  .app-header .breadcrumbs {display:none}
+  .app-header {justify-content:space-between}
+  .home-hero [data-intro=sub] {max-width:28ch}
+}
+@media(max-width:1049px) and (prefers-reduced-motion:reduce){
+  .home-hero .stock-bank {justify-content:space-evenly;gap:0;padding:0}
+}
+
+img[src*="/brands/xstocks/"] {object-fit:contain}
+.stock-identity img[src*="/brands/xstocks/"], .stock-picker-logo img[src*="/brands/xstocks/"] {padding:0;border-radius:26%}
+.stock-picker-logo img[src*="/brands/xstocks/"] {width:100%;height:100%}
+.market-logo .stock-card-logo,.registry-logo[src*="/brands/xstocks/"] {border-radius:24%}
+.has-scrolled .remo-mark, footer .remo-mark {filter:brightness(.79) saturate(1.35)}

@@ -1,0 +1,76 @@
+{
+  "chainId": 57073,
+  "chainName": "Ink",
+  "rpcUrl": "https://rpc-gel.inkonchain.com",
+  "explorerUrl": "https://explorer.inkonchain.com",
+  "nativeCurrency": {
+    "name": "Ether",
+    "symbol": "ETH",
+    "decimals": 18
+  },
+  "quoteSymbol": "USDC",
+  "quoteAddress": "0x2D270e6886d130D724215A266106e6832161EAEd",
+  "quoteDecimals": 6,
+  "status": "predeployment",
+  "publicOrigin": null,
+  "targetOrigin": "https://remodex.app",
+  "localRpcUrl": "http://127.0.0.1:20545",
+  "localWebPort": 50273,
+  "storageNamespace": "remo-ink-57073",
+  "deployment": {
+    "ready": false,
+    "phase": "contracts-deployed",
+    "approvedMarkets": [],
+    "streamsReady": false,
+    "spotReady": false,
+    "contracts": {
+      "receiver": "0xAf285e12D71b8018c1cf70443AEB2244e29Ab047",
+      "hub": "0x803ec3c1a0755E6C2614ea0831462dD42e72E288",
+      "reporter": "0xcCB3204E8951541f632DF8005aCe8f651A0965AA",
+      "witness": "0x6aB228209C5E214fFf8FeB43b6129171D0d7F65C"
+    },
+    "blockers": [
+      "The local build uses an empty order routing manifest."
+    ]
+  },
+  "settlementReference": {
+    "type": "ink-hybrid-v1",
+    "sourceChainId": 57073,
+    "targetChainId": 57073,
+    "quoteCurrency": "USDC",
+    "markets": [
+      "AAPL",
+      "AMZN",
+      "COIN",
+      "CRCL",
+      "GOOGL",
+      "HOOD",
+      "META",
+      "MSFT",
+      "MSTR",
+      "NVDA",
+      "QQQ",
+      "SPY",
+      "STRC",
+      "TSLA"
+    ],
+    "maxReferenceAgeSeconds": 60,
+    "status": "local-only",
+    "direct": {
+      "QQQ": "0x36E2BeFa7Ec599Bd30536c5F0f699818FDFE1Dd7",
+      "SPY": "0x713e7F6f38779DC38a64B26862f2CfF1C10cADbf",
+      "NVDA": "0x2328B6602e93d07f69099a8b120846409B9D3047"
+    },
+    "usdcMaxAgeSeconds": 46800,
+    "sequencerGraceSeconds": 3600,
+    "usdcUsd": "0x89991637dbaCd0999dE1bc8e86330302EAd2CD89",
+    "sequencer": "0xFB6acA74A4069b69C4383e8BE8f7D34e4aFeC3Fb"
+  },
+  "capabilities": {
+    "legacyMarket": false,
+    "privateOrders": false,
+    "dailyStrategies": false,
+    "holderRadar": false,
+    "feeCollection": false
+  }
+}

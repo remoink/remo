@@ -1,0 +1,100 @@
+[
+  {
+    "ticker": "AAPL",
+    "file": "xstocks/AAPLx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/AAPLx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "930db1995149"
+  },
+  {
+    "ticker": "AMZN",
+    "file": "xstocks/AMZNx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/AMZNx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "dbf6bfee7c8c"
+  },
+  {
+    "ticker": "COIN",
+    "file": "xstocks/COINx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/COINx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "7b028dd20902"
+  },
+  {
+    "ticker": "CRCL",
+    "file": "xstocks/CRCLx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/CRCLx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "fbd0e3067888"
+  },
+  {
+    "ticker": "GOOGL",
+    "file": "xstocks/GOOGLx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/GOOGLx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "b9240e1eb8a5"
+  },
+  {
+    "ticker": "HOOD",
+    "file": "xstocks/HOODx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/HOODx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "aa5cb6f961da"
+  },
+  {
+    "ticker": "META",
+    "file": "xstocks/METAx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/METAx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "52cb2a0719cd"
+  },
+  {
+    "ticker": "MSFT",
+    "file": "xstocks/MSFTx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/MSFTx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "254e57a4c746"
+  },
+  {
+    "ticker": "MSTR",
+    "file": "xstocks/MSTRx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/MSTRx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "1456e378930a"
+  },
+  {
+    "ticker": "NVDA",
+    "file": "xstocks/NVDAx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/NVDAx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "6b639eff0158"
+  },
+  {
+    "ticker": "QQQ",
+    "file": "xstocks/QQQx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/QQQx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "ef8778ce76e2"
+  },
+  {
+    "ticker": "SPY",
+    "file": "xstocks/SPYx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/SPYx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "83c5db1a3c9d"
+  },
+  {
+    "ticker": "STRC",
+    "file": "xstocks/STRCx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/STRCx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "868e6594129c"
+  },
+  {
+    "ticker": "TSLA",
+    "file": "xstocks/TSLAx.png",
+    "source": "https://xstocks-metadata.backed.fi/logos/tokens/TSLAx.png",
+    "domain": "xstocks-metadata.backed.fi",
+    "version": "42cb949ac9a7"
+  }
+]

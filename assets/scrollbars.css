@@ -1,0 +1,39 @@
+:root {
+  --ink-scrollbar-track: var(--border);
+  --ink-scrollbar-thumb: color-mix(in srgb, var(--brand) 72%, var(--card));
+  --ink-scrollbar-active: var(--brand);
+}
+
+:root:has(> body[data-theme="dark"]) {
+  --ink-scrollbar-track: #bbe9df1a;
+  --ink-scrollbar-thumb: color-mix(in srgb, #6aeccb 46%, #0a1215);
+  --ink-scrollbar-active: #6aeccb;
+}
+
+@media (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar {
+      width: 11px;
+      height: 11px;
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-thumb {
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background-clip: padding-box;
+    }
+
+    ::-webkit-scrollbar-track { background-color: var(--ink-scrollbar-track); }
+    ::-webkit-scrollbar-thumb { background-color: var(--ink-scrollbar-thumb); }
+    ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--ink-scrollbar-active); }
+    ::-webkit-scrollbar-corner { background: transparent; }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--ink-scrollbar-thumb) var(--ink-scrollbar-track);
+      scrollbar-width: thin;
+    }
+  }
+}

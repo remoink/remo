@@ -1,0 +1,86 @@
+{
+  "AAPL": {
+    "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+    "symbol": "AAPLx",
+    "ink": "0x943bf64d566c32a2bcd41ac92fb63c111cc9de8f",
+    "isin": "CH1436219187"
+  },
+  "AMZN": {
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+    "symbol": "AMZNx",
+    "ink": "0x910cabde3eba7fc1ce64fd14bd680b9f60fa0f90",
+    "isin": "CH1436219211"
+  },
+  "COIN": {
+    "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+    "symbol": "COINx",
+    "ink": "0x44c7ed7ffdf8465c9d27f60aec845eed3d49d56e",
+    "isin": "CH1436219708"
+  },
+  "CRCL": {
+    "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+    "symbol": "CRCLx",
+    "ink": "0xb11134f14d5b94db60d4599dfdc3bf1bba2150e8",
+    "isin": "CH1436219773"
+  },
+  "GOOGL": {
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+    "symbol": "GOOGLx",
+    "ink": "0xf8c5308f80e459bb53d9ebe689854d9cbb2caa6f",
+    "isin": "CH1436219237"
+  },
+  "HOOD": {
+    "mint": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+    "symbol": "HOODx",
+    "ink": "0x59801175a9b2248f9bf4ba7f82e17045c4672ec8",
+    "isin": "CH1436219666"
+  },
+  "META": {
+    "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+    "symbol": "METAx",
+    "ink": "0xe840946ffebcd66b7c4e95095effafadfa0d0e56",
+    "isin": "CH1436219229"
+  },
+  "MSFT": {
+    "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+    "symbol": "MSFTx",
+    "ink": "0x166fbe68274b6a47e025f4ba17388c539f1fa1d0",
+    "isin": "CH1436219203"
+  },
+  "MSTR": {
+    "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+    "symbol": "MSTRx",
+    "ink": "0x30987adf0b11dc698438a99ba04ec3a1ab2c7eab",
+    "isin": "CH1436219633"
+  },
+  "NVDA": {
+    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+    "symbol": "NVDAx",
+    "ink": "0xa8ddb5cd96b5222afe198316e9a57caa642850d5",
+    "isin": "CH1436219195"
+  },
+  "QQQ": {
+    "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+    "symbol": "QQQx",
+    "ink": "0x4c1ae29c159838fc1b224636e28e086eb69101f7",
+    "isin": "CH1436219724"
+  },
+  "SPY": {
+    "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+    "symbol": "SPYx",
+    "ink": "0xe7e553cd128f0011777323a0b44a7b96ea1cb540",
+    "isin": "CH1436219716"
+  },
+  "STRC": {
+    "mint": "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH",
+    "symbol": "STRCx",
+    "ink": "0x0b2456017c5df2dfc0289740c4b352049892780c",
+    "isin": "CH1500008482"
+  },
+  "TSLA": {
+    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+    "symbol": "TSLAx",
+    "ink": "0xc3fdbe3a68ee5de461d30415a8165cf9aefe1171",
+    "isin": "CH1436219252"
+  }
+}
